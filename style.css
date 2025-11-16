@@ -1,221 +1,127 @@
-*{
-  /* margin:0; */
-  padding:0;
+:root {
+  font-family: 'Space Grotesk', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-#table {
-  position: relative;
-  right:60px;
+body {
+  margin: 0;
+  font-family: inherit;
 }
 
-body{
-  height:100vh;
-  width:100vw;
-}
-.container {
-    place-content: baseline;
-    margin: 0 auto;
-    display: flex;
-    align-items: baseline;
-    flex-direction: row;
-    height: 16pc;
-    width: 26pc;
-    background-color: grey;
-    flex-wrap: wrap;
-}
-#score {
-    float: right;
-}
-
-.product , .selection {
-    position: relative;
-    margin-left: 13px;
-    align-self: baseline;
-    margin-top: 12px;
-}
-
-label {
-    /* position: absolute; */
-    /* float: left; */
-    /* margin-top: 8px; */
-}
-
-#add{
-    background-color: aquamarine;
-    border-radius: 10px;
-    font-family: cursive;
-    border-color: cadetblue;
-    cursor: pointer;
-    margin-top: 15px;
-    color: darkslategrey;
-}
-
-#add:hover {
-  background-color:turquoise;
-}
-.clear {
-  margin-right: 8pc;
-  
-}
-
-#tdColor {
-    width: 29px;
-    height: 14px;
-    /* margin: 0; */
-    border: solid 1px #aaa;
-    display: block;
-    margin: 0 auto;
-}
-
-#productImage {
-    width: 20px;
-    margin: 0 auto;
-    display: block;
-}
-
-#colorBtn {
-  background-color: #dddddd;
-  border-radius: 11px;
-  cursor: pointer;
-}
-
-/*
-tr {
-  background-color: #89af89;
-}
-*/
-.export {
-    background-color: red;
-    color: white;
-    padding: 5px;
-    border-radius: 14px;
-    border-color: blueviolet;
-    cursor: pointer;
-    /* margin-top: 10pc; */
-}
-
-#export:hover {
-  background-color: #ea5757;
-}
-.options {
-  display: flex;
-  justify-content: center;
-  position: fixed;
-  /* bottom: 0; */
-  /* transform: translate(20pc, -2px); */
-  margin-top: 20px;
-  /* right: unset !important; */
-}
-
-.hidden{
+.hidden {
   visibility: hidden;
-  border: none;
-}
-
-.btns {
-  /* background-color: tomato; */
-}
-
-.pnum{
-  /* float: left; */
-  margin-right: 5px;
-}
-
-
-.p0total{
-  /* text-align: center; */
-}
-
-.edit{
-    position: relative;
-    /* top: 3px; */
-    display: none;
-    /* float: left; */
-    margin: auto;
-}
-
-.num {
-  /* background-color: lightblue !important; */
-  text-align: right;
   border: none !important;
 }
 
-#price2,#date{
-  margin-right: 10pc;
+.edit,
+.remove {
+  border-radius: 9999px;
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f2937;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
-#date {
-  left :31px;
-}
-
-br{
-  display:none;
+.edit {
+  display: none;
 }
 
 .remove {
-  display : none;
-  position:absolute;
+  display: none;
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
 }
 
-.selection {
-  margin-right: 10pc !important;
-  margin-left: unset;
-  top: 9px;
-  position: relative;
-  width: 13pc;
+.edit:hover,
+.remove:hover {
+  border-color: #1f2937;
+  color: #1f2937;
 }
 
-fieldset {
-  background-color: cadetblue;
-
+#table tbody tr {
+  transition: background-color 150ms ease;
 }
 
-legend{
-  background-color: #a57f86;
-  color: white;
-  font-size: small;
-  padding: 5px 10px;
+#table tbody tr:hover {
+  background-color: rgba(71, 85, 105, 0.08);
 }
-/*w3 */
-table {
-    margin: 0 auto;
-    font-family: arial, sans-serif;
-    border-collapse: collapse;
-    width: 50%;
-    position: relative;
-    /* right: 84px; */
-  }
-  
-  td, th {
-    border: 1px solid #cc9797;
-    text-align: center;
-    padding: 8px;
-    min-width: 90px;
-  }
-  
-  
-  tr#thead > th {
-    background-color: lightseagreen;
-  }
 
-  td  {
-        background-color: #ddd;
-  }
+.btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(241, 245, 249, 0.8);
+}
 
-  #name{
-    /* margin-top: 5px !important; */
-    width: 113px;
-  }
+.btns button {
+  border-radius: 9999px;
+  border: 1px solid rgba(71, 85, 105, 0.35);
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e293b;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  padding: 0.5rem 1.5rem;
+  text-transform: uppercase;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
 
-  .names{
-    display: flex;
-    place-items: center;
-    margin-bottom: 11px;
-    align-items: baseline;
-    margin-top: -2px;
-  }
+.btns button:hover {
+  border-color: #1e293b;
+  transform: translateY(-2px);
+}
 
-  #products{
-    position: absolute;
-  }
+.sum {
+  background: rgba(226, 232, 240, 0.8);
+  color: #1e293b;
+}
+
+.sum td {
+  padding: 0.85rem;
+  text-align: right;
+  font-weight: 600;
+}
+
+.ptotal {
+  color: #0f172a;
+}
+
+.hidden-header {
+  display: none;
+}
+
+.pname {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.pname::before {
+  content: attr(data-index);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.num {
+  display: none;
+}
+
+#myTable th,
+#myTable td {
+  text-align: center;
+}

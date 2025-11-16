@@ -3,90 +3,121 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>js app</title>
+    <title>Inventory Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              grotesk: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+            },
+            colors: {
+              aurora: {
+                50: '#ecfeff',
+                100: '#cffafe',
+                200: '#a5f3fc',
+                300: '#67e8f9',
+                400: '#22d3ee',
+                500: '#06b6d4',
+                600: '#0891b2'
+              }
+            }
+          }
+        }
+      }
+    </script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="mobile.css">
-
-    <!--<link rel="stylesheet" href="bootstrap.min.css">-->
-    <!--<script async src="dataToxl.js"></script>-->
     <script async src="total.js"></script>
-    <script async  src="tableToXl.js"></script>
-
+    <script async src="tableToXl.js"></script>
 </head>
-<body>
-    <div class="container">
-      <div class='names'>
+<body class="bg-slate-200 font-grotesk text-slate-900 antialiased">
+    <div class="min-h-screen">
+      <div class="mx-auto max-w-5xl px-4 py-12 lg:py-16">
+        <header class="space-y-4 text-center">
+          <p class="text-xs uppercase tracking-[0.4em] text-slate-500">Inventory</p>
+          <h1 class="text-3xl font-semibold leading-tight text-slate-800 sm:text-4xl">Track stock with clarity</h1>
+          <p class="text-base text-slate-600">Quickly add products, compare margins, and export organized tables without visual noise.</p>
+        </header>
 
-      
-        <label for="name">Product:</label> 
-        <input type="text" name="name" id="name" placeholder="Add your product" class='product'>
-        
-        <div class='selection clear'>
-          <fieldset>
-            <legend>Or</legend>
-            <label for="products">Choose a product:</label>
-            <select name="products" id="products">
-              <option value="pyjama">pyjama</option>
-              <option value="robe">robe</option>
-              <option value="robe 2">robe 2</option>
-              <option value="pyjama 2">pyjama 2</option>
-            </select>
-            <br><br>
-          </fieldset>
-         
+        <section class="container mt-12 rounded-3xl border border-slate-300 bg-slate-50/90 p-8 shadow-lg shadow-white/30 sm:p-10">
+          <div class="flex flex-col gap-2 text-left">
+            <p class="text-xs font-semibold uppercase tracking-[0.35em] text-slate-500">New entry</p>
+            <h2 class="text-2xl font-semibold text-slate-800">Add a product</h2>
+            <p class="text-sm text-slate-600">Enter a custom name or pick from your quick list, then record selling, buying, and date details.</p>
+          </div>
+
+          <div class="mt-8 grid gap-6 md:grid-cols-2">
+            <div class="names md:col-span-2 flex flex-col gap-2">
+              <label for="name" class="text-sm font-medium text-slate-600">Product</label>
+              <input type="text" name="name" id="name" placeholder="Add your product" class="product w-full rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-700/15">
+            </div>
+
+            <div class="selection md:col-span-2">
+              <fieldset class="rounded-2xl border border-slate-200 bg-white/60 p-5">
+                <legend class="px-2 text-xs font-semibold uppercase tracking-[0.3em] text-slate-500">Quick pick</legend>
+                <label for="products" class="text-sm font-medium text-slate-600">Choose a product:</label>
+                <select name="products" id="products" class="mt-3 w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-800 focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-700/15">
+                  <option value="pyjama">Pyjama</option>
+                  <option value="robe">Robe</option>
+                  <option value="robe 2">Robe 2</option>
+                  <option value="pyjama 2">Pyjama 2</option>
+                </select>
+              </fieldset>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="price1" class="text-sm font-medium text-slate-600">Sell price</label>
+              <input min="1" type="number" name="price" id="price1" placeholder="Sell price" class="product clear w-full rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-700/15">
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label for="price2" class="text-sm font-medium text-slate-600">Buy price</label>
+              <input type="number" min="1" name="price2" id="price2" placeholder="Buy price" class="product clear w-full rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-base text-slate-800 placeholder:text-slate-400 focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-700/15">
+            </div>
+
+            <div class="flex flex-col gap-2 md:col-span-2">
+              <label for="date" class="text-sm font-medium text-slate-600">Date</label>
+              <input name="date" id="date" class="product clear w-full rounded-2xl border border-slate-200 bg-white/70 px-4 py-3 text-base text-slate-800 focus:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-700/15" type="date" placeholder="Enter date">
+            </div>
+
+            <div class="md:col-span-2">
+              <button id="add" type="button" class="w-full rounded-2xl border border-slate-700 bg-slate-800 px-6 py-4 text-base font-semibold text-white transition hover:bg-white hover:text-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-700/20">Add product</button>
+            </div>
+          </div>
+        </section>
+
+        <div id="table" class="mt-12 overflow-hidden rounded-3xl border border-slate-300 bg-slate-50/90 shadow-lg shadow-white/40">
+          <table id="myTable" class="min-w-full text-center text-sm text-slate-700">
+            <tbody id="tbody" class="divide-y divide-slate-200/60">
+              <tr id="thead" class="text-xs uppercase tracking-[0.2em] text-slate-500 text-center">
+                <th class="hidden hidden-header"></th>
+                <th class="px-6 py-4 text-center">Product</th>
+                <th class="px-6 py-4 text-center">Selling price</th>
+                <th class="px-6 py-4 text-center">Buying price</th>
+                <th class="px-6 py-4 text-center">P&amp;P</th>
+              </tr>
+              <tr id="myTr" class="text-base text-slate-800 text-center">
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="options mt-8 flex flex-col gap-3 text-center text-sm font-medium sm:flex-row sm:justify-center">
+          <button id="export" class="export inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-800 px-6 py-3 text-white transition hover:bg-white hover:text-slate-800 sm:w-auto">
+            Export as Excel
+          </button>
+          <button id="export_csv" class="export inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white/80 px-6 py-3 text-slate-800 transition hover:border-slate-700 sm:w-auto">
+            Export as CSV
+          </button>
         </div>
       </div>
-        <label for="price">Sell price:</label>
-        <input min='1' type="number" name="price" id="price1" placeholder="Sell price" class='product clear'>
-        <label for="price2">Buy price:</label>
-        <input type="number" min="1" name="price2" id="price2" placeholder="Buy price" class='product clear'>
-        <label for="date">Date:</label>
-        <input name="date" id="date" class="product clear" type="date" placeholder="Enter date">
-        <!--
-        <label for="color">Product color:</label>
-        <input name='color' id="color"  type="color" class="product clear" >
-        
-        <label for="image">Product image:</label>
-        <input hidden class="product clear" id='image' name="image" type="file" value='product image'>
-        <input id="colorBtn" type="button" value="Image" class='product clear'>
-        
-        -->
-       
-        <button id="add">Add product</button>
     </div>
 
-    <div id="table">
-        <table id='myTable'>
-          <tbody id="tbody">
-            <tr id='thead'>
-              <th class="hidden"></th>
-              <th>Produit</th>
-              <th>Selling Price</th>
-              <th>Buyin Price</th>
-              <th>P&P</th>
-              <!--<th style='display:none'>Date</th>-->
-            </tr>
-            <tr id="myTr" rowspan='1'>
-              <!--<td>product name</td>-->
-              <!--<td>product price</td>-->
-            </tr>
-          </tbody>
-            
-            
-            
-          </table>
-    </div>
- 
-    
-
-
-    
-<table class="options">
-  <td><button id="export" class="export" >Export As Excel</button></td>
-  <td><button id="export_csv" class="export">Export As Csv</button></td>
-</table>
-
+    <script src="main.js"></script>
+    <script src="rev.js"></script>
 </body>
-<script src='main.js'></script>
-<script src="rev.js"></script>
 </html>

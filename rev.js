@@ -81,6 +81,7 @@ function AddRows(){
       
         //d.append(b4)
        num+=1
+        x.setAttribute('data-index', num);
 
       
         document.getElementById('myTr').append(th,x,y,z,w);
@@ -208,6 +209,7 @@ function AddRows(){
             
         })
 
+        refreshRowNumbers();
         //date.value = '';
     }
 }
@@ -236,11 +238,18 @@ function saveTable(){
    localStorage.setItem('data',table.outerHTML);
 }
 
+function refreshRowNumbers(){
+    document.querySelectorAll('.pname').forEach((cell,index)=>{
+        cell.setAttribute('data-index', index + 1);
+    })
+}
+
 window.onload = ()=>{
     if(localStorage.getItem('data') != null){
        var div = document.getElementById('table')
        div.innerHTML += localStorage.getItem('data');
     }
+    refreshRowNumbers();
 }
 /*
 productColor = document.getElementById('color')
